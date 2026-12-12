@@ -1,0 +1,19 @@
+# PIPO runtime dependencies (Python 3.11 recommended; tested 3.11.0 on Windows 11).
+# Exact tested versions: requirements.lock
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic>=2.7
+python-dotenv>=1.0
+numpy>=1.26
+sounddevice>=0.4.7
+faster-whisper>=1.1
+webrtcvad-wheels>=2.0.14
+edge-tts>=7.0
+miniaudio>=1.60
+pyttsx3>=2.90
+ddgs>=9.0
+Send2Trash>=1.8
+
+# Optional, NVIDIA GPU speech recognition (about 1 GB):
+#   install the NVIDIA CUDA Toolkit 12.x, or: pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIPO</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='18' rx='12' ry='13' fill='%23ffe7a8' stroke='%233d6fb6' stroke-width='2'/><rect x='8' y='12' width='16' height='9' rx='4.5' fill='%2314213a'/><circle cx='12.5' cy='16.5' r='2' fill='%2367e8f9'/><circle cx='19.5' cy='16.5' r='2' fill='%2367e8f9'/><path d='M14 22h4l-2 2.5z' fill='%23ff9f1c'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>window.PIPO_TOKEN = "__PIPO_TOKEN__";</script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><span></span><span></span></span>
+        <span class="name" id="assistant-name">PIPO</span>
+        <span class="version">v__PIPO_VERSION__</span>
+      </div>
+      <div class="status" role="status" aria-live="polite">
+        <span class="dot" id="state-dot"></span><span id="state-label">Connecting…</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn" data-panel="history" title="Conversation history">History</button>
+        <button class="nav-btn" data-panel="memory" title="Remembered facts">Memory</button>
+        <button class="nav-btn" data-panel="activity" title="Tool activity log">Activity</button>
+        <button class="nav-btn" data-panel="settings" title="Settings">Settings</button>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <section class="orb-wrap" aria-label="Assistant state">
+        <button id="orb" class="bot idle" aria-label="Activate microphone (Space)">
+          <svg viewBox="0 0 220 210" width="190" height="182" aria-hidden="true">
+            <defs>
+              <radialGradient id="g-body" cx="40%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffd98a"/>
+              </radialGradient>
+              <linearGradient id="g-visor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a3f63"/><stop offset="1" stop-color="#14213a"/>
+              </linearGradient>
+              <linearGradient id="g-wing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6ff"/>
+              </linearGradient>
+              <radialGradient id="g-glow"><stop offset="0" stop-color="#fff6c2"/><stop offset=".6" stop-color="#ffb703"/><stop offset="1" stop-color="#ffb70300"/></radialGradient>
+            </defs>
+            <ellipse class="shadow" cx="110" cy="198" rx="46" ry="7"/>
+            <g class="float">
+              <!-- sound rings (listening) -->
+              <g class="rings"><path d="M30 92 q-12 22 0 44"/><path d="M18 84 q-18 30 0 60"/><path d="M190 92 q12 22 0 44"/><path d="M202 84 q18 30 0 60"/></g>
+              <!-- wings -->
+              <g class="wing wing-l"><path d="M62 118 C30 96 14 104 10 118 C22 116 26 124 18 132 C32 130 36 138 30 146 C46 142 58 136 66 128 Z"/><path class="feather" d="M22 122 L52 124 M30 136 L56 130"/></g>
+              <g class="wing wing-r"><path d="M158 118 C190 96 206 104 210 118 C198 116 194 124 202 132 C188 130 184 138 190 146 C174 142 162 136 154 128 Z"/><path class="feather" d="M198 122 L168 124 M190 136 L164 130"/></g>
+              <!-- antenna crest -->
+              <path class="stalk" d="M110 58 C108 46 116 40 112 30"/>
+              <circle class="glow" cx="112" cy="27" r="16" fill="url(#g-glow)"/>
+              <circle class="tip" cx="112" cy="27" r="6"/>
+              <!-- body -->
+              <ellipse class="body" cx="110" cy="122" rx="58" ry="62" fill="url(#g-body)"/>
+              <path class="seam" d="M58 130 Q110 150 162 130"/>
+              <circle class="rivet" cx="70" cy="150" r="2.4"/><circle class="rivet" cx="150" cy="150" r="2.4"/>
+              <circle class="rivet" cx="110" cy="174" r="2.4"/>
+              <!-- visor face -->
+              <rect class="visor" x="66" y="82" width="88" height="50" rx="25" fill="url(#g-visor)"/>
+              <g class="eyes eyes-open">
+                <g class="eye"><ellipse cx="91" cy="106" rx="9" ry="12"/><circle class="shine" cx="94" cy="101" r="3"/></g>
+                <g class="eye"><ellipse cx="129" cy="106" rx="9" ry="12"/><circle class="shine" cx="132" cy="101" r="3"/></g>
+              </g>
+              <g class="eyes eyes-happy"><path d="M82 109 q9 -12 18 0"/><path d="M120 109 q9 -12 18 0"/></g>
+              <g class="eyes eyes-focus"><path d="M83 99 l14 7 l-14 7"/><path d="M137 99 l-14 7 l14 7"/></g>
+              <g class="eyes eyes-x"><path d="M84 99 l14 14 M98 99 l-14 14"/><path d="M122 99 l14 14 M136 99 l-14 14"/></g>
+              <circle class="cheek" cx="72" cy="136" r="6"/><circle class="cheek" cx="148" cy="136" r="6"/>
+              <!-- beak -->
+              <path class="beak beak-top" d="M101 134 L119 134 L110 143 Z"/>
+              <path class="beak beak-bottom" d="M103 139 L117 139 L110 149 Z"/>
+              <!-- thinking dots -->
+              <g class="think"><circle cx="110" cy="6" r="4"/><circle cx="110" cy="6" r="4"/><circle cx="110" cy="6" r="4"/></g>
+            </g>
+          </svg>
+        </button>
+        <div class="hint" id="hint">Press <kbd>Space</kbd> or tap PIPO to talk</div>
+        <div class="badges">
+          <span class="badge" id="llm-badge" title="Language model">LLM: …</span>
+          <span class="badge wake hidden" id="wake-badge">● Wake-word listening (local)</span>
+        </div>
+      </section>
+
+      <section class="transcript" id="transcript" aria-live="polite" aria-label="Conversation"></section>
+    </main>
+
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <footer class="composer">
+      <button id="new-chat" class="icon-btn" title="New conversation" aria-label="New conversation">＋</button>
+      <form id="text-form" autocomplete="off">
+        <input id="text-input" type="text" placeholder="Type a message, or press Space to talk…" aria-label="Message">
+      </form>
+      <button id="mic-btn" class="icon-btn mic" title="Talk (Space)" aria-label="Talk">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <button id="stop-btn" class="icon-btn stop" title="Stop speaking / listening (Esc)" aria-label="Stop">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Panel</h2>
+      <button class="icon-btn" id="drawer-close" aria-label="Close panel">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="panel" data-panel="history">
+        <p class="muted">Past conversations stored on this computer.</p>
+        <div id="conv-list" class="list"></div>
+        <div id="conv-view" class="conv-view hidden"></div>
+        <div class="row gap">
+          <button class="btn" id="export-btn">Export all (JSON)</button>
+          <button class="btn danger" id="clear-history">Delete all history</button>
+        </div>
+      </div>
+      <div class="panel" data-panel="memory">
+        <p class="muted">PIPO only remembers facts when you ask (“remember that…”). These are added to its context.</p>
+        <ul id="fact-list" class="list facts"></ul>
+        <button class="btn danger" id="clear-facts">Forget everything</button>
+      </div>
+      <div class="panel" data-panel="activity">
+        <p class="muted">Every tool PIPO ran, including rejected or failed actions.</p>
+        <div id="audit-list" class="list audit"></div>
+      </div>
+      <div class="panel" data-panel="settings">
+        <form id="settings-form" class="settings">
+          <fieldset><legend>Identity</legend>
+            <label>Assistant name <input name="assistant_name"></label>
+            <label>Your name <input name="user_name"></label>
+            <label>Default city (weather) <input name="default_city"></label>
+          </fieldset>
+          <fieldset><legend>Language model</legend>
+            <label>Provider
+              <select name="llm_provider">
+                <option value="auto">auto (Gemini key → Gemini, else Ollama)</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="groq">Groq</option>
+                <option value="ollama">Ollama (local)</option>
+                <option value="openai">OpenAI</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="custom">Custom OpenAI-compatible</option>
+                <option value="none">None</option>
+              </select></label>
+            <label>Model (blank = provider default) <input name="llm_model" placeholder="e.g. gemini-3.5-flash-lite"></label>
+            <label>Base URL (custom only) <input name="llm_base_url" placeholder="http://127.0.0.1:1234/v1"></label>
+            <p class="muted small">API keys are read from <code>.env</code> only and never shown here.</p>
+          </fieldset>
+          <fieldset><legend>Voice</legend>
+            <label>Activation
+              <select name="activation">
+                <option value="push_to_talk">Push-to-talk (one request per activation)</option>
+                <option value="conversation">Conversation (keeps listening after replies)</option>
+              </select></label>
+            <label class="check"><input type="checkbox" id="wake-toggle"> Wake word (“hey PIPO”): always listening locally</label>
+            <label>Speech recognition
+              <select name="stt_engine">
+                <option value="whisper">Whisper (local, offline)</option>
+                <option value="groq">Groq Whisper (cloud, needs key)</option>
+              </select></label>
+            <label>Whisper model
+              <select name="whisper_model">
+                <option value="auto">auto (small on a GPU, base otherwise)</option>
+                <option value="tiny">tiny (fastest)</option><option value="base">base (balanced)</option>
+                <option value="small">small (more accurate; fast on a GPU)</option>
+                <option value="medium">medium (most accurate; needs a GPU)</option>
+              </select></label>
+            <label>Languages you speak: one code, a list to choose between, or auto <input name="language" placeholder="en,hi"></label>
+            <label>Words to listen for: names and places PIPO mishears, comma-separated <input name="stt_hints" placeholder="e.g. Jammu, Rahul, Katra"></label>
+            <label>Microphone source
+              <select name="mic_source">
+                <option value="auto">auto: this page's browser mic when open, else system</option>
+                <option value="browser">browser (this page)</option>
+                <option value="system">system (PIPO opens the device itself)</option>
+              </select></label>
+            <label>Microphone <select name="input_device" id="input-device"></select></label>
+            <label>Speaker <select name="output_device" id="output-device"></select></label>
+            <label>End-of-speech silence (ms) <input name="silence_ms" type="number" min="300" max="3000" step="50"></label>
+            <label>Noise filtering (0–3) <input name="vad_aggressiveness" type="number" min="0" max="3"></label>
+            <label>Mic sensitivity: minimum speech level (lower = more sensitive; run <code>pipo mictest</code>) <input name="vad_min_level" type="number" min="1" max="2000"></label>
+          </fieldset>
+          <fieldset><legend>Speech output</legend>
+            <label>Engine
+              <select name="tts_engine">
+                <option value="edge">Edge neural voices (online)</option>
+                <option value="sapi">Windows voices (offline)</option>
+                <option value="none">Off (text only)</option>
+              </select></label>
+            <label>Voice <select name="tts_voice" id="voice-select"></select></label>
+            <label>Voice for Hindi replies <select name="tts_voice_hi" id="voice-select-hi"></select></label>
+            <label>Speaking rate <input name="tts_rate" placeholder="+5%"></label>
+          </fieldset>
+          <fieldset><legend>Memory</legend>
+            <label class="check"><input type="checkbox" name="save_history"> Save conversation history on this computer</label>
+            <label>Context turns sent to the LLM <input name="memory_turns" type="number" min="1" max="50"></label>
+          </fieldset>
+          <div class="row"><button class="btn primary" type="submit">Save settings</button><span id="settings-msg" class="muted"></span></div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

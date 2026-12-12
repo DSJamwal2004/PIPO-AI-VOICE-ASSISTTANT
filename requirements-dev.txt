@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+pytest-asyncio>=0.23
+pip-audit>=2.7
+pyinstaller>=6.10

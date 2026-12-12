@@ -1,4 +1,23 @@
+# Secrets
 .env
-.env
-.env
-.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Runtime data (conversations, settings, logs) — personal, never commit
+data/
+
+# Packaging
+build/
+dist/
+*.spec.bak
+
+# Local editor/agent tooling
+.claude/
